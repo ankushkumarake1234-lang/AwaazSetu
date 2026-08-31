@@ -84,15 +84,17 @@ export const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7faf8] flex flex-col justify-center items-center p-4">
-      {/* Background Subtle Gradient */}
-      <div className="w-full max-w-md">
+    <div className="min-h-screen bg-[#f7faf8] flex flex-col justify-center items-center p-4 relative overflow-hidden">
+      {/* Ambient background mesh */}
+      <div className="absolute inset-0 bg-mesh pointer-events-none -z-0" />
+
+      <div className="w-full max-w-md relative z-10">
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-3 mb-4 group">
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-primary-600 via-primary-500 to-forest-600 flex items-center justify-center text-white shadow-lg shadow-primary-500/30 group-hover:scale-105 transition-transform">
               <Sparkles size={26} />
             </div>
-            <span className="text-3xl font-display font-black bg-gradient-to-r from-primary-700 to-forest-700 bg-clip-text text-transparent">
+            <span className="text-3xl font-display font-black text-gradient-brand">
               VernacularEdu AI
             </span>
           </Link>

@@ -51,9 +51,11 @@ export const Dashboard = () => {
   return (
     <div className="flex flex-col gap-8 pb-12">
       {/* Header Banner - Clean Premium Design */}
-      <header className="relative overflow-hidden rounded-2xl bg-primary-900 text-white p-7 sm:p-10 shadow-sm">
+      <header className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-900 via-primary-900 to-forest-900 text-white p-7 sm:p-10 shadow-lg shadow-primary-900/20">
         {/* Subtle Background Pattern */}
         <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-primary-800/50 to-transparent pointer-events-none" />
+        <div className="absolute -right-10 -top-16 w-64 h-64 bg-forest-500/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -left-10 -bottom-16 w-56 h-56 bg-primary-500/20 rounded-full blur-3xl pointer-events-none" />
         
         <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div className="max-w-2xl">
@@ -317,11 +319,11 @@ const StatCard = ({
 }) => (
   <Link
     to={href}
-    className="bg-white rounded-2xl p-5 flex flex-col justify-between border border-earth-200 hover:border-primary-300 hover:shadow-sm transition-all duration-200 group"
+    className="bg-white rounded-2xl p-5 flex flex-col justify-between border border-earth-200 hover:border-primary-300 hover:shadow-md hover:shadow-earth-900/5 hover:-translate-y-0.5 transition-all duration-300 group"
   >
     <div className="flex items-center justify-between">
       <span className="text-[10px] font-bold text-earth-500 uppercase tracking-wider">{title}</span>
-      <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${badgeColor}`}>
+      <div className={`w-8 h-8 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform ${badgeColor}`}>
         {icon}
       </div>
     </div>

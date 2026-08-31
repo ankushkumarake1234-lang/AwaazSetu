@@ -58,7 +58,7 @@ export const GlobalAppShell = () => {
         {/* Header Branding */}
         <div className="p-5 flex flex-col gap-1">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-8 h-8 rounded-lg bg-primary-100 flex items-center justify-center text-primary-700 shadow-sm group-hover:bg-primary-200 transition-colors">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-500 via-primary-600 to-forest-600 flex items-center justify-center text-white shadow-md shadow-primary-500/30 group-hover:scale-105 transition-transform">
               <GraduationCap size={18} />
             </div>
             <div>
@@ -84,12 +84,15 @@ export const GlobalAppShell = () => {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-150 min-h-[36px] ${
+                className={`relative flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-150 min-h-[36px] ${
                   isActive
                     ? 'bg-white text-earth-900 font-semibold shadow-sm border border-earth-200'
-                    : 'text-earth-600 hover:bg-earth-100/50 hover:text-earth-900 font-medium border border-transparent'
+                    : 'text-earth-600 hover:bg-earth-100/60 hover:text-earth-900 font-medium border border-transparent'
                 }`}
               >
+                {isActive && (
+                  <span className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-full bg-gradient-to-b from-primary-500 to-forest-500" />
+                )}
                 <Icon size={16} className={isActive ? 'text-primary-600' : 'text-earth-400'} />
                 <span className="flex-1">{item.name}</span>
                 {item.highlight && !isActive && (
@@ -113,6 +116,10 @@ export const GlobalAppShell = () => {
             }`}
           >
             <div className="flex items-center gap-2">
+              <span className="relative flex h-2 w-2">
+                {isOnline && <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-forest-400 opacity-75" />}
+                <span className={`relative inline-flex rounded-full h-2 w-2 ${isOnline ? 'bg-forest-500' : 'bg-amber-500'}`} />
+              </span>
               {isOnline ? <Wifi size={14} className="text-forest-600" /> : <WifiOff size={14} className="text-amber-600" />}
               <span>{isOnline ? 'Online' : 'Offline'}</span>
             </div>
@@ -125,7 +132,7 @@ export const GlobalAppShell = () => {
 
           {/* Teacher Profile */}
           <div className="flex items-center gap-3 p-2 rounded-lg hover:bg-earth-100 transition-colors cursor-pointer">
-            <div className="w-8 h-8 rounded-full bg-earth-200 flex items-center justify-center text-sm">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary-100 to-forest-100 ring-2 ring-white shadow-sm flex items-center justify-center text-sm">
               {teacher?.avatar || '👩‍🏫'}
             </div>
             <div className="flex-1 min-w-0">
@@ -137,9 +144,9 @@ export const GlobalAppShell = () => {
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col h-full overflow-hidden bg-white rounded-tl-2xl border-t border-l border-earth-200 shadow-sm mt-2">
+      <div className="flex-1 flex flex-col h-full overflow-hidden bg-white rounded-tl-2xl border-t border-l border-earth-200 shadow-[0_-2px_20px_rgba(15,23,42,0.04)] mt-2">
         {/* Top App Header */}
-        <header className="h-14 border-b border-earth-100 px-6 flex items-center justify-between shrink-0 z-20">
+        <header className="h-14 border-b border-earth-100 px-6 flex items-center justify-between shrink-0 z-20 bg-white/80 backdrop-blur-sm">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

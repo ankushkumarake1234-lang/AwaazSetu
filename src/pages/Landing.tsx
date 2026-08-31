@@ -17,15 +17,20 @@ import {
 
 export const Landing = () => {
   return (
-    <div className="min-h-screen bg-[#f7faf8] flex flex-col items-center selection:bg-primary-200">
+    <div className="min-h-screen bg-[#f7faf8] flex flex-col items-center selection:bg-primary-200 relative overflow-hidden">
+      {/* Ambient background mesh */}
+      <div className="absolute inset-x-0 top-0 h-[640px] bg-mesh pointer-events-none -z-0" />
+      <div className="absolute top-40 -left-24 w-72 h-72 bg-primary-300/20 rounded-full blur-3xl pointer-events-none -z-0" />
+      <div className="absolute top-10 -right-16 w-80 h-80 bg-forest-300/25 rounded-full blur-3xl pointer-events-none -z-0" />
+
       {/* Top Navigation */}
-      <header className="w-full max-w-6xl mx-auto p-4 sm:p-6 flex justify-between items-center z-10">
+      <header className="w-full max-w-6xl mx-auto p-4 sm:p-6 flex justify-between items-center z-10 relative">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-primary-600 via-primary-500 to-forest-600 flex items-center justify-center text-white shadow-lg shadow-primary-500/25">
             <GraduationCap size={24} />
           </div>
           <div>
-            <h1 className="text-2xl font-display font-black bg-gradient-to-r from-primary-700 to-forest-700 bg-clip-text text-transparent leading-none">
+            <h1 className="text-2xl font-display font-black text-gradient-brand leading-none">
               VernacularEdu AI
             </h1>
             <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-0.5">
@@ -50,27 +55,41 @@ export const Landing = () => {
       </header>
 
       {/* Hero Section */}
-      <main className="flex-1 w-full max-w-6xl mx-auto flex flex-col items-center text-center mt-8 sm:mt-14 px-4 pb-20">
+      <main className="flex-1 w-full max-w-6xl mx-auto flex flex-col items-center text-center mt-8 sm:mt-14 px-4 pb-20 relative z-10">
         <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-full text-xs sm:text-sm font-bold mb-6 shadow-xs animate-in fade-in duration-500">
           <Sparkles size={16} className="text-emerald-600" />
           <span>"One teacher. Every language. Every child."</span>
         </div>
 
         <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-black text-slate-900 leading-tight mb-6 max-w-4xl tracking-tight">
-          An offline-first <span className="text-emerald-600 underline decoration-emerald-300">AI teaching assistant</span> for tribal classrooms.
+          An offline-first <span className="text-emerald-600 underline decoration-emerald-300 decoration-4 underline-offset-4">AI teaching assistant</span> for tribal classrooms.
         </h2>
 
         <p className="text-base sm:text-xl text-slate-600 mb-10 max-w-2xl leading-relaxed">
           VernacularEdu AI bridges the language barrier between Hindi-medium teachers and tribal-language-speaking children (Santhali, Ho, Mundari) with real-time speech translation, bilingual FLN lesson plans, and interactive offline worksheets.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 mb-16 w-full max-w-md justify-center">
+        <div className="flex flex-col sm:flex-row gap-4 mb-8 w-full max-w-md justify-center">
           <Link to="/dashboard" className="button-primary text-base py-3.5 px-8 flex items-center justify-center gap-2 shadow-lg min-h-[48px]">
             <span>Start Teaching</span> <ArrowRight size={18} />
           </Link>
           <Link to="/demo" className="button-secondary text-base py-3.5 px-8 flex items-center justify-center gap-2 min-h-[48px]">
             <span>Explore Demo Mode</span>
           </Link>
+        </div>
+
+        {/* Quick trust stats */}
+        <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 mb-16 text-left">
+          {[
+            { value: '3', label: 'Tribal languages supported' },
+            { value: '100%', label: 'Works fully offline' },
+            { value: '2GB', label: 'Runs on entry-level tablets' },
+          ].map((stat) => (
+            <div key={stat.label} className="flex flex-col items-center">
+              <span className="text-2xl font-display font-black text-slate-900">{stat.value}</span>
+              <span className="text-xs text-slate-500 font-semibold">{stat.label}</span>
+            </div>
+          ))}
         </div>
 
         {/* Visual Classroom Concept Diagram: Teacher -> VernacularEdu AI -> Student */}

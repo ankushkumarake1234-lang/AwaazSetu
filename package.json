@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:backend": "npm --prefix Backend run dev",
+    "seed:backend": "npm --prefix Backend run seed",
     "build": "tsc -b && vite build",
+    "build:backend": "npm --prefix Backend run build",
     "lint": "oxlint",
     "preview": "vite preview"
   },

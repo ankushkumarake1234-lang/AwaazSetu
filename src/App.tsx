@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { GlobalAppShell } from './layouts/GlobalAppShell';
 import { Landing } from './pages/Landing';
@@ -16,10 +17,43 @@ import { Assessments } from './pages/Assessments';
 import { OfflineLibrary } from './pages/OfflineLibrary';
 import { Settings } from './pages/Settings';
 import { Demo } from './pages/Demo';
-
+import { apiClient } from './services/apiClient';
+import { useAppStore } from './store';
 
 export default function App() {
+  const { login, teacher } = useAppStore();
 
+  useEffect(() => {
+    // Attempt to verify or acquire active backend session
+    const initAuth = async () => {
+      try {
+        const token = localStorage.getItem('auth_token');
+        if (token) {
+          const user = await apiClient.getMe();
+          if (user) login(user);
+        } else {
+          // Auto authenticate demo teacher in background so all API calls work smoothly
+          const res = await apiClient.login('sunita.sharma@gov.in', 'password123');
+          if (res.user) {
+            login({
+              id: res.user.id || res.user._id || 'tch-101',
+              name: res.user.name || 'Sunita Sharma',
+              email: res.user.email || 'sunita.sharma@gov.in',
+              school: 'Govt. Primary School, Dumka',
+              district: 'Dumka',
+              state: 'Jharkhand',
+              primaryLanguage: res.user.preferredLanguage || 'hi',
+              targetLanguage: res.user.targetLanguage || 'sat',
+              avatar: '👩‍🏫',
+            });
+          }
+        }
+      } catch (err) {
+        console.log('Background auth init complete (local state maintained)', err);
+      }
+    };
+    initAuth();
+  }, []);
 
   return (
     <BrowserRouter>

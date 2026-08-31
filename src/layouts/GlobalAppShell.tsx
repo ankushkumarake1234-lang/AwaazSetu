@@ -54,11 +54,11 @@ export const GlobalAppShell = () => {
       <ToastContainer />
 
       {/* Desktop & Tablet Sidebar */}
-      <aside className="hidden lg:flex w-64 border-r border-earth-200 bg-earth-50 flex-col shrink-0 z-30">
+      <aside className="hidden lg:flex w-64 border-r border-earth-200 bg-gradient-to-b from-earth-50 via-earth-50 to-white flex-col shrink-0 z-30">
         {/* Header Branding */}
         <div className="p-5 flex flex-col gap-1">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-500 via-primary-600 to-forest-600 flex items-center justify-center text-white shadow-md shadow-primary-500/30 group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-500 via-primary-600 to-forest-600 flex items-center justify-center text-white shadow-md shadow-primary-500/30 group-hover:shadow-primary-500/50 group-hover:scale-105 group-hover:rotate-3 transition-all duration-300">
               <GraduationCap size={18} />
             </div>
             <div>
@@ -84,19 +84,19 @@ export const GlobalAppShell = () => {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`relative flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-150 min-h-[36px] ${
+                className={`group relative flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-200 min-h-[36px] ${
                   isActive
                     ? 'bg-white text-earth-900 font-semibold shadow-sm border border-earth-200'
-                    : 'text-earth-600 hover:bg-earth-100/60 hover:text-earth-900 font-medium border border-transparent'
+                    : 'text-earth-600 hover:bg-white/80 hover:shadow-sm hover:text-earth-900 font-medium border border-transparent hover:translate-x-0.5'
                 }`}
               >
                 {isActive && (
                   <span className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-full bg-gradient-to-b from-primary-500 to-forest-500" />
                 )}
-                <Icon size={16} className={isActive ? 'text-primary-600' : 'text-earth-400'} />
+                <Icon size={16} className={`transition-colors ${isActive ? 'text-primary-600' : 'text-earth-400 group-hover:text-primary-500'}`} />
                 <span className="flex-1">{item.name}</span>
                 {item.highlight && !isActive && (
-                  <span className="px-1.5 py-0.5 bg-earth-200 text-earth-700 rounded-sm text-[9px] font-bold uppercase tracking-wider">
+                  <span className="px-1.5 py-0.5 bg-gradient-to-r from-primary-100 to-forest-100 text-primary-700 rounded-sm text-[9px] font-bold uppercase tracking-wider">
                     Core
                   </span>
                 )}
@@ -150,14 +150,17 @@ export const GlobalAppShell = () => {
           <div className="flex items-center gap-4">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-1.5 rounded-md hover:bg-earth-100 text-earth-600 flex items-center justify-center"
+              className="lg:hidden p-1.5 rounded-md hover:bg-earth-100 text-earth-600 flex items-center justify-center transition-colors"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
-            
+
             <div className="flex items-center gap-2">
-              <div className="w-1.5 h-1.5 rounded-full bg-primary-500 hidden sm:block" />
+              <span className="relative hidden sm:flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-60" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary-500" />
+              </span>
               <span className="text-xs font-semibold text-earth-500 hidden sm:block">
                 Jharkhand Primary FLN Platform
               </span>
@@ -168,7 +171,7 @@ export const GlobalAppShell = () => {
             <LanguageSelector />
             <Link
               to="/demo"
-              className="hidden md:flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-earth-50 border border-earth-200 text-earth-700 px-3 py-1.5 rounded-lg transition-all"
+              className="hidden md:flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-gradient-to-r hover:from-primary-50 hover:to-forest-50 border border-earth-200 hover:border-primary-200 text-earth-700 px-3 py-1.5 rounded-lg transition-all hover:shadow-sm"
             >
               <Sparkles size={14} className="text-primary-600" /> Guided Demo
             </Link>
@@ -177,8 +180,8 @@ export const GlobalAppShell = () => {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden fixed inset-0 top-14 bg-earth-900/20 backdrop-blur-sm z-40 flex">
-            <div className="w-64 bg-earth-50 h-full shadow-2xl flex flex-col p-4 overflow-y-auto animate-in slide-in-from-left duration-200 border-r border-earth-200">
+          <div className="lg:hidden fixed inset-0 top-14 bg-earth-900/30 backdrop-blur-sm z-40 flex">
+            <div className="w-64 bg-earth-50 h-full shadow-2xl flex flex-col p-4 overflow-y-auto duration-200 border-r border-earth-200">
               <nav className="space-y-1 flex-1">
                 {navItems.map((item) => {
                   const Icon = item.icon;
@@ -188,12 +191,15 @@ export const GlobalAppShell = () => {
                       key={item.path}
                       to={item.path}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold min-h-[44px] ${
+                      className={`relative flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold min-h-[44px] transition-all ${
                         isActive
                           ? 'bg-white shadow-sm border border-earth-200 text-earth-900'
-                          : 'text-earth-600 hover:bg-earth-100'
+                          : 'text-earth-600 hover:bg-earth-100 border border-transparent'
                       }`}
                     >
+                      {isActive && (
+                        <span className="absolute left-0 top-2 bottom-2 w-1 rounded-full bg-gradient-to-b from-primary-500 to-forest-500" />
+                      )}
                       <Icon size={18} className={isActive ? 'text-primary-600' : ''} />
                       <span>{item.name}</span>
                     </Link>

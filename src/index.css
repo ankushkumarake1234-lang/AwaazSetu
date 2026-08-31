@@ -91,5 +91,36 @@
   .icon-tile {
     @apply w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ring-1 ring-inset ring-white/40;
   }
+
+  .nav-glass {
+    @apply bg-white/70 backdrop-blur-xl border-b border-earth-200/70 shadow-[0_1px_0_rgba(15,23,42,0.02)];
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float 9s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin 14s linear infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(var(--float-rot, 0deg)); }
+  50% { transform: translateY(-14px) rotate(var(--float-rot, 0deg)); }
+}
+
+@keyframes blob {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(20px, -25px) scale(1.08); }
+  66% { transform: translate(-15px, 15px) scale(0.95); }
+}
+
+.animate-blob {
+  animation: blob 12s infinite ease-in-out;
 }
 

@@ -166,39 +166,39 @@ export const LiveClassroom = () => {
   return (
     <div className="flex flex-col h-[calc(100vh-8.5rem)] max-w-5xl mx-auto">
       {/* Header Controls */}
-      <header className="mb-4 bg-white/80 backdrop-blur-md p-4 sm:p-5 rounded-3xl border border-earth-200 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shrink-0">
+      <header className="mb-4 bg-white p-5 rounded-2xl border border-earth-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shrink-0">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-display font-bold text-earth-900">Live Classroom</h1>
-            <span className="bg-primary-100 text-primary-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+            <h1 className="text-2xl font-display font-bold text-earth-900">Live Classroom</h1>
+            <span className="bg-primary-100 text-primary-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
               Voice Bridge
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-earth-600 mt-0.5">
-            Speak Hindi naturally. VernacularEdu AI translates and speaks Santhali to your students.
+          <p className="text-sm text-earth-600 mt-1">
+            Speak Hindi naturally. AI translates and speaks Santhali to your students.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <div className="flex items-center gap-1.5 bg-earth-100 px-3 py-1.5 rounded-xl text-xs font-bold text-earth-800 border border-earth-200">
-            <span className="text-primary-600">Hindi (Teacher)</span>
-            <span>⇄</span>
+        <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-1.5 bg-earth-50 px-3 py-1.5 rounded-lg text-xs font-semibold text-earth-800 border border-earth-200">
+            <span className="text-primary-700">Hindi (Teacher)</span>
+            <span className="text-earth-400">⇄</span>
             <span className="text-forest-700">Santhali (Student)</span>
           </div>
 
           <button
             onClick={simulateStudentResponse}
             disabled={processing || isRecording}
-            className="px-3 py-1.5 bg-forest-50 hover:bg-forest-100 text-forest-800 border border-forest-200 rounded-xl text-xs font-bold transition-colors min-h-[38px] flex items-center gap-1.5"
+            className="px-3 py-1.5 bg-forest-50 hover:bg-forest-100 text-forest-800 border border-forest-200 rounded-lg text-xs font-semibold transition-colors min-h-[38px] flex items-center gap-1.5 disabled:opacity-50"
           >
             <GraduationCap size={15} />
-            <span>Simulate Student Voice</span>
+            <span>Simulate Student</span>
           </button>
 
           {messages.length > 0 && (
             <button
               onClick={clearConversation}
-              className="p-2 text-earth-400 hover:text-earth-700 rounded-xl hover:bg-earth-100 transition-colors"
+              className="p-2 text-earth-500 hover:text-earth-800 rounded-lg hover:bg-earth-100 transition-colors"
               title="Clear Timeline"
             >
               <RotateCcw size={16} />
@@ -210,23 +210,23 @@ export const LiveClassroom = () => {
       {/* Conversation Area */}
       <div
         ref={scrollRef}
-        className="flex-1 overflow-y-auto glass-panel rounded-3xl p-4 sm:p-6 mb-4 flex flex-col gap-4 border border-earth-200 shadow-inner bg-white/50"
+        className="flex-1 overflow-y-auto bg-earth-50/50 rounded-2xl p-4 sm:p-6 mb-4 flex flex-col gap-5 border border-earth-200"
       >
         {messages.length === 0 && !processing && !isRecording && (
-          <div className="m-auto text-center text-earth-500 flex flex-col items-center max-w-sm">
-            <div className="w-16 h-16 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center mb-3">
-              <Mic size={32} />
+          <div className="m-auto text-center text-earth-500 flex flex-col items-center max-w-md">
+            <div className="w-16 h-16 rounded-2xl bg-white border border-earth-200 text-primary-600 flex items-center justify-center mb-4 shadow-sm">
+              <Mic size={28} />
             </div>
-            <h3 className="font-bold text-earth-900 text-base">Classroom Ready</h3>
-            <p className="text-xs text-earth-500 mt-1 mb-4">
-              Tap the large microphone below or choose a quick classroom prompt to begin live translation.
+            <h3 className="font-bold text-earth-900 text-lg">Classroom Ready</h3>
+            <p className="text-sm text-earth-500 mt-1 mb-6">
+              Tap the microphone below or choose a quick prompt to begin live translation.
             </p>
             <div className="flex flex-wrap gap-2 justify-center">
               {SAMPLE_TEACHER_PROMPTS.slice(0, 2).map((p, i) => (
                 <button
                   key={i}
                   onClick={() => triggerTeacherSpeechRecognition(p)}
-                  className="text-xs bg-white border border-earth-200 px-3 py-1.5 rounded-xl hover:border-primary-400 text-earth-800 transition-colors"
+                  className="text-xs bg-white border border-earth-200 px-3 py-2 rounded-lg hover:border-primary-400 text-earth-700 hover:text-primary-700 transition-colors shadow-sm font-medium"
                 >
                   "{p}"
                 </button>
@@ -238,29 +238,29 @@ export const LiveClassroom = () => {
         {messages.map((msg) => (
           <div
             key={msg.id}
-            className={`flex flex-col max-w-[85%] sm:max-w-[75%] rounded-3xl p-4 shadow-sm transition-all ${
+            className={`flex flex-col max-w-[85%] sm:max-w-[75%] rounded-2xl p-4 transition-all shadow-sm ${
               msg.role === 'teacher'
-                ? 'self-end bg-primary-500 text-white rounded-tr-xs'
+                ? 'self-end bg-primary-600 text-white rounded-tr-sm'
                 : msg.role === 'student'
-                ? 'self-start bg-forest-600 text-white rounded-tl-xs'
-                : 'self-start w-full max-w-none bg-white border border-earth-200 text-earth-900 shadow-md my-1'
+                ? 'self-start bg-forest-600 text-white rounded-tl-sm'
+                : 'self-start w-full max-w-none bg-white border border-earth-200 text-earth-900 my-1'
             }`}
           >
-            <div className="flex items-center justify-between gap-2 mb-1.5">
+            <div className="flex items-center justify-between gap-2 mb-2">
               <div className="flex items-center gap-2">
                 {msg.role === 'teacher' && <User size={14} className="text-primary-100" />}
                 {msg.role === 'student' && <GraduationCap size={14} className="text-forest-100" />}
-                {msg.role === 'ai' && <Bot size={16} className="text-primary-600" />}
+                {msg.role === 'ai' && <Sparkles size={14} className="text-primary-600" />}
                 <span
-                  className={`text-[11px] font-bold uppercase tracking-wider ${
-                    msg.role === 'ai' ? 'text-primary-700' : 'text-white/80'
+                  className={`text-[10px] font-bold uppercase tracking-wider ${
+                    msg.role === 'ai' ? 'text-earth-500' : 'text-white/80'
                   }`}
                 >
-                  {msg.role === 'teacher' ? 'Teacher (Hindi)' : msg.role === 'student' ? 'Student (Santhali)' : 'VernacularEdu AI Speech'}
+                  {msg.role === 'teacher' ? 'Teacher (Hindi)' : msg.role === 'student' ? 'Student (Santhali)' : 'VernacularEdu AI Translation'}
                 </span>
               </div>
               <span
-                className={`text-[10px] ${
+                className={`text-[10px] font-semibold ${
                   msg.role === 'ai' ? 'text-earth-400' : 'text-white/70'
                 }`}
               >
@@ -270,20 +270,20 @@ export const LiveClassroom = () => {
 
             <p
               className={`text-sm sm:text-base leading-relaxed ${
-                msg.role === 'ai' ? 'font-semibold text-earth-900' : 'font-medium'
+                msg.role === 'ai' ? 'text-earth-900 font-medium' : 'font-medium'
               }`}
             >
               {msg.text}
             </p>
 
             {msg.role === 'ai' && (
-              <div className="mt-3 pt-2.5 border-t border-earth-100 flex items-center justify-between gap-2">
+              <div className="mt-3 pt-3 border-t border-earth-100 flex items-center justify-between gap-2">
                 <button
                   onClick={() => playAudioSim(msg.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all min-h-[36px] ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all min-h-[36px] ${
                     activeAudioPlaying === msg.id
-                      ? 'bg-primary-500 text-white animate-pulse'
-                      : 'bg-earth-100 hover:bg-earth-200 text-earth-800'
+                      ? 'bg-primary-100 text-primary-700 border border-primary-200 animate-pulse'
+                      : 'bg-earth-50 hover:bg-earth-100 border border-earth-200 text-earth-700'
                   }`}
                 >
                   {activeAudioPlaying === msg.id ? (
@@ -294,14 +294,14 @@ export const LiveClassroom = () => {
                   ) : (
                     <>
                       <Play size={14} />
-                      <span>Play Santhali Voice</span>
+                      <span>Play Voice</span>
                     </>
                   )}
                 </button>
 
                 {msg.latencySeconds && (
                   <span className="text-[10px] text-earth-400 font-medium flex items-center gap-1">
-                    <AlertCircle size={11} /> Response: {msg.latencySeconds}s (Local Demo)
+                    <AlertCircle size={11} /> Resp: {msg.latencySeconds}s
                   </span>
                 )}
               </div>
@@ -310,24 +310,24 @@ export const LiveClassroom = () => {
         ))}
 
         {processing && (
-          <div className="self-center bg-white border border-earth-200 shadow-md rounded-2xl px-5 py-3 flex items-center gap-3 text-xs font-semibold text-earth-600 animate-pulse">
-            <div className="w-4 h-4 rounded-full border-2 border-primary-500 border-t-transparent animate-spin" />
-            <span>AI Translating & synthesizing Santhali pronunciation...</span>
+          <div className="self-center bg-white border border-earth-200 shadow-sm rounded-xl px-4 py-2.5 flex items-center gap-3 text-xs font-semibold text-earth-600 animate-pulse">
+            <div className="w-3.5 h-3.5 rounded-full border-2 border-primary-500 border-t-transparent animate-spin" />
+            <span>AI Translating & synthesizing Santhali...</span>
           </div>
         )}
       </div>
 
       {/* Quick Prompts Bar */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 shrink-0">
-        <span className="text-[11px] font-bold text-earth-500 uppercase tracking-wider shrink-0 flex items-center gap-1">
-          <MessageSquare size={13} /> Quick Prompts:
+      <div className="flex items-center gap-2 overflow-x-auto pb-3 shrink-0 scrollbar-hide">
+        <span className="text-[10px] font-bold text-earth-400 uppercase tracking-wider shrink-0 flex items-center gap-1">
+          <MessageSquare size={12} /> Prompts:
         </span>
         {SAMPLE_TEACHER_PROMPTS.map((prompt, idx) => (
           <button
             key={idx}
             onClick={() => triggerTeacherSpeechRecognition(prompt)}
             disabled={isRecording || processing}
-            className="text-xs bg-white/90 hover:bg-primary-50 border border-earth-200 hover:border-primary-300 text-earth-800 px-3 py-1.5 rounded-xl shrink-0 transition-colors font-medium shadow-2xs min-h-[36px]"
+            className="text-xs bg-white hover:bg-primary-50 border border-earth-200 hover:border-primary-300 text-earth-700 px-3 py-1.5 rounded-lg shrink-0 transition-colors font-medium shadow-sm"
           >
             "{prompt}"
           </button>
@@ -335,27 +335,27 @@ export const LiveClassroom = () => {
       </div>
 
       {/* Main Microphone Button Controls */}
-      <div className="bg-white/80 backdrop-blur-md p-4 rounded-3xl border border-earth-200 flex items-center justify-center gap-6 shrink-0 shadow-sm">
+      <div className="bg-white p-4 rounded-2xl border border-earth-200 flex items-center justify-center gap-6 shrink-0 shadow-sm">
         <div className="flex items-center gap-4">
           <button
             onClick={handleToggleRecord}
             disabled={processing}
-            className={`w-20 h-20 sm:w-24 sm:h-24 rounded-full flex flex-col items-center justify-center transition-all duration-300 shadow-xl cursor-pointer min-h-[44px] min-w-[44px] ${
+            className={`w-16 h-16 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center transition-all duration-200 shadow-md cursor-pointer ${
               isRecording
-                ? 'bg-red-500 text-white animate-pulse shadow-red-500/50 scale-105'
-                : 'bg-gradient-to-tr from-primary-600 to-primary-400 text-white hover:scale-105 shadow-primary-500/30'
+                ? 'bg-red-500 text-white animate-pulse'
+                : 'bg-primary-600 hover:bg-primary-700 text-white hover:scale-105'
             }`}
             aria-label={isRecording ? 'Stop listening' : 'Start speaking'}
           >
-            {isRecording ? <Square size={32} fill="currentColor" /> : <Mic size={36} />}
+            {isRecording ? <Square size={24} fill="currentColor" /> : <Mic size={28} />}
           </button>
 
           <div className="flex flex-col">
             <span className="text-sm sm:text-base font-bold text-earth-900">
               {isRecording ? 'Listening to Hindi...' : 'Tap Mic to Speak'}
             </span>
-            <span className="text-xs text-earth-500">
-              {isRecording ? 'Tap again when finished speaking' : 'Speaks in Santhali for children'}
+            <span className="text-xs text-earth-500 mt-0.5">
+              {isRecording ? 'Tap again when finished' : 'Speaks in Santhali for children'}
             </span>
           </div>
         </div>

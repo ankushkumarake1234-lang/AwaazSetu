@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary-50: #ecfdf5;
-  --color-primary-100: #d1fae5;
-  --color-primary-200: #a7f3d0;
-  --color-primary-300: #6ee7b7;
-  --color-primary-400: #34d399;
-  --color-primary-500: #10b981;
-  --color-primary-600: #059669;
-  --color-primary-700: #047857;
-  --color-primary-800: #065f46;
-  --color-primary-900: #064e3b;
-  --color-primary-950: #022c22;
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+  --color-primary-950: #1e1b4b;
   
-  --color-forest-50: #f0fdf4;
-  --color-forest-100: #dcfce7;
-  --color-forest-200: #bbf7d0;
-  --color-forest-300: #86efac;
-  --color-forest-400: #4ade80;
-  --color-forest-500: #22c55e;
-  --color-forest-600: #16a34a;
-  --color-forest-700: #15803d;
-  --color-forest-800: #166534;
-  --color-forest-900: #14532d;
+  --color-forest-50: #f0fdfa;
+  --color-forest-100: #ccfbf1;
+  --color-forest-200: #99f6e4;
+  --color-forest-300: #5eead4;
+  --color-forest-400: #2dd4bf;
+  --color-forest-500: #14b8a6;
+  --color-forest-600: #0d9488;
+  --color-forest-700: #0f766e;
+  --color-forest-800: #115e59;
+  --color-forest-900: #134e4a;
 
   --color-earth-50: #f8fafc;
   --color-earth-100: #f1f5f9;
@@ -35,18 +35,16 @@
   --color-earth-800: #1e293b;
   --color-earth-900: #0f172a;
 
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Outfit', 'Inter', system-ui, sans-serif;
 }
 
 @layer base {
   body {
-    @apply bg-[#f7faf8] text-earth-900 antialiased font-sans selection:bg-primary-200 selection:text-primary-900;
-    background-image: 
-      radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.07) 0px, transparent 50%),
-      radial-gradient(at 85% 85%, rgba(5, 150, 105, 0.05) 0px, transparent 50%),
-      radial-gradient(at 50% 50%, rgba(20, 184, 166, 0.04) 0px, transparent 60%);
-    background-attachment: fixed;
+    @apply bg-earth-50 text-earth-900 antialiased font-sans selection:bg-primary-200 selection:text-primary-900;
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -56,27 +54,27 @@
 
 @layer utilities {
   .glass-panel {
-    @apply bg-white/85 backdrop-blur-xl border border-white/70 shadow-[0_8px_32px_rgba(5,150,105,0.06)];
+    @apply bg-white/95 backdrop-blur-md border border-earth-200 shadow-sm;
   }
   
   .glass-card {
-    @apply bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-[0_4px_20px_-2px_rgba(6,78,59,0.05),0_2px_6px_-1px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_28px_-4px_rgba(16,185,129,0.12),0_4px_10px_-2px_rgba(0,0,0,0.04)] hover:border-primary-200/80 transition-all duration-300;
+    @apply bg-white border border-earth-200 rounded-2xl shadow-sm hover:shadow-md hover:border-primary-200 transition-all duration-200;
   }
   
   .button-3d {
-    @apply relative transition-all duration-200 active:translate-y-[2px] active:shadow-none font-semibold;
+    @apply relative transition-all duration-200 active:translate-y-[1px] font-medium;
   }
   
   .button-primary {
-    @apply relative transition-all duration-200 active:translate-y-[2px] active:shadow-none font-semibold bg-gradient-to-r from-primary-600 to-forest-600 text-white border-b-[3px] border-primary-800 hover:from-primary-500 hover:to-forest-500 hover:shadow-lg hover:shadow-primary-500/25 active:border-b-0 rounded-2xl px-6 py-3 shadow-md;
+    @apply relative transition-all duration-200 active:scale-[0.98] font-medium bg-primary-600 text-white hover:bg-primary-700 rounded-xl px-5 py-2.5 shadow-sm hover:shadow flex items-center justify-center;
   }
   
   .button-secondary {
-    @apply relative transition-all duration-200 active:translate-y-[2px] active:shadow-none font-semibold bg-white text-primary-700 border border-slate-200/90 border-b-[3px] border-b-slate-300 hover:bg-primary-50/50 hover:border-primary-300 active:border-b-0 rounded-2xl px-6 py-3 shadow-sm;
+    @apply relative transition-all duration-200 active:scale-[0.98] font-medium bg-white text-earth-700 border border-earth-200 hover:bg-earth-50 hover:text-earth-900 rounded-xl px-5 py-2.5 shadow-sm hover:shadow flex items-center justify-center;
   }
   
   .button-forest {
-    @apply relative transition-all duration-200 active:translate-y-[2px] active:shadow-none font-semibold bg-gradient-to-r from-forest-600 to-primary-700 text-white border-b-[3px] border-forest-900 hover:from-forest-500 hover:to-primary-600 hover:shadow-lg hover:shadow-forest-600/25 active:border-b-0 rounded-2xl px-6 py-3 shadow-md;
+    @apply relative transition-all duration-200 active:scale-[0.98] font-medium bg-forest-600 text-white hover:bg-forest-700 rounded-xl px-5 py-2.5 shadow-sm hover:shadow flex items-center justify-center;
   }
 }
 

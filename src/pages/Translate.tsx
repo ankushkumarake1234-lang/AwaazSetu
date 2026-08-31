@@ -93,12 +93,12 @@ export const Translate = () => {
   return (
     <div className="flex flex-col gap-6 max-w-5xl mx-auto pb-12">
       {/* Header */}
-      <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white/80 backdrop-blur-md p-6 rounded-3xl border border-earth-200 shadow-xs">
+      <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl border border-earth-200 shadow-sm">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-3xl font-display font-bold text-earth-900">Text & Phrase Translator</h1>
-            <span className="bg-forest-100 text-forest-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-              Bilingual
+            <h1 className="text-2xl font-display font-bold text-earth-900">Text & Phrase Translator</h1>
+            <span className="bg-primary-100 text-primary-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
+              AI Powered
             </span>
           </div>
           <p className="text-sm text-earth-600 mt-1">
@@ -109,7 +109,7 @@ export const Translate = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={clearAll}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-earth-600 hover:text-earth-900 bg-earth-100 hover:bg-earth-200 rounded-xl transition-colors min-h-[40px]"
+            className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-earth-600 hover:text-earth-900 bg-earth-50 hover:bg-earth-100 border border-earth-200 rounded-lg transition-colors min-h-[40px]"
           >
             <RotateCcw size={14} /> Clear All
           </button>
@@ -117,13 +117,13 @@ export const Translate = () => {
       </header>
 
       {/* Translator Dual Panels */}
-      <div className="glass-card rounded-3xl p-4 sm:p-6 shadow-lg relative border border-earth-200 bg-white">
-        <div className="flex flex-col lg:flex-row gap-4 relative">
+      <div className="glass-card p-6 shadow-sm relative">
+        <div className="flex flex-col lg:flex-row gap-6 relative">
           {/* Source Language Panel */}
-          <div className="flex-1 flex flex-col gap-2">
-            <div className="flex justify-between items-center px-1 pb-1">
+          <div className="flex-1 flex flex-col gap-3">
+            <div className="flex justify-between items-center px-1">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-primary-500" />
+                <span className="w-2 h-2 rounded-full bg-earth-400" />
                 <span className="font-bold text-sm text-earth-800">
                   {sourceLang === 'hi' ? 'Hindi (हिन्दी)' : 'Santhali (ᱥᱟᱱᱛᱟᱲᱤ)'}
                 </span>
@@ -131,10 +131,10 @@ export const Translate = () => {
               {sourceText && (
                 <button
                   onClick={() => setSourceText('')}
-                  className="p-1 text-earth-400 hover:text-earth-700 rounded-lg"
+                  className="p-1.5 text-earth-400 hover:text-earth-700 hover:bg-earth-100 rounded-md transition-colors"
                   aria-label="Clear source text"
                 >
-                  <X size={16} />
+                  <X size={14} />
                 </button>
               )}
             </div>
@@ -143,9 +143,9 @@ export const Translate = () => {
               value={sourceText}
               onChange={(e) => setSourceText(e.target.value)}
               placeholder="Type or paste Hindi text here... e.g. बच्चों, आज हम एक से दस तक गिनती सीखेंगे।"
-              className="w-full h-52 bg-earth-50/70 border border-earth-200 rounded-2xl p-4 resize-none focus:outline-none focus:ring-2 focus:ring-primary-400 text-base sm:text-lg leading-relaxed text-earth-900"
+              className="w-full h-48 bg-white border border-earth-200 hover:border-earth-300 rounded-xl p-4 resize-none focus:outline-none focus:ring-1 focus:ring-primary-500 focus:border-primary-500 text-base leading-relaxed text-earth-900 shadow-sm transition-all"
             />
-            <div className="text-right text-[11px] text-earth-400">
+            <div className="text-right text-[10px] font-semibold text-earth-400">
               {sourceText.length} characters
             </div>
           </div>
@@ -154,66 +154,66 @@ export const Translate = () => {
           <div className="flex lg:flex-col justify-center items-center py-2 lg:py-0">
             <button
               onClick={handleSwap}
-              className="bg-earth-100 hover:bg-primary-50 border border-earth-200 p-3 rounded-full text-earth-600 hover:text-primary-600 hover:shadow-md transition-all min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+              className="bg-white border border-earth-200 hover:border-primary-300 p-2.5 rounded-full text-earth-500 hover:text-primary-600 shadow-sm transition-all flex items-center justify-center cursor-pointer"
               title="Swap Languages"
             >
-              <ArrowRightLeft size={18} />
+              <ArrowRightLeft size={16} />
             </button>
           </div>
 
           {/* Target Language Panel */}
-          <div className="flex-1 flex flex-col gap-2">
-            <div className="flex justify-between items-center px-1 pb-1">
+          <div className="flex-1 flex flex-col gap-3">
+            <div className="flex justify-between items-center px-1">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-forest-600" />
-                <span className="font-bold text-sm text-forest-800">
+                <span className="w-2 h-2 rounded-full bg-primary-500" />
+                <span className="font-bold text-sm text-primary-800">
                   {targetLang === 'sat' ? 'Santhali (ᱥᱟᱱᱛᱟᱲᱤ / Ol Chiki)' : 'Hindi (हिन्दी)'}
                 </span>
               </div>
               {targetText && (
-                <span className="text-[11px] bg-forest-100 text-forest-800 font-semibold px-2 py-0.5 rounded-md">
-                  Ol Chiki / Roman
+                <span className="text-[10px] bg-primary-50 border border-primary-100 text-primary-700 font-bold px-2 py-0.5 rounded uppercase tracking-wider">
+                  Translated
                 </span>
               )}
             </div>
 
-            <div className="w-full h-52 bg-forest-50/50 border border-forest-100 rounded-2xl p-4 overflow-y-auto relative flex flex-col justify-between">
+            <div className="w-full h-48 bg-primary-50/50 border border-primary-100 rounded-xl p-4 overflow-y-auto relative flex flex-col justify-between shadow-inner">
               {isTranslating ? (
-                <div className="flex flex-col items-center justify-center h-full text-forest-700 gap-2">
-                  <div className="w-6 h-6 rounded-full border-2 border-forest-500 border-t-transparent animate-spin" />
-                  <span className="text-xs font-semibold">AI Synthesizing Translation...</span>
+                <div className="flex flex-col items-center justify-center h-full text-primary-600 gap-3">
+                  <div className="w-5 h-5 rounded-full border-2 border-primary-400 border-t-transparent animate-spin" />
+                  <span className="text-xs font-semibold uppercase tracking-widest">Synthesizing...</span>
                 </div>
               ) : targetText ? (
-                <div className="text-base sm:text-lg text-forest-900 font-medium leading-relaxed">
+                <div className="text-base text-primary-950 font-medium leading-relaxed">
                   {targetText}
                 </div>
               ) : (
                 <div className="text-earth-400 text-sm flex items-center justify-center h-full text-center">
-                  Translation will appear here in Santhali with phonetic pronunciation.
+                  Translation will appear here with phonetic pronunciation.
                 </div>
               )}
 
               {targetText && !isTranslating && (
-                <p className="text-[10px] text-forest-600/80 mt-2 font-medium italic">
+                <p className="text-[10px] text-primary-600/70 mt-2 font-medium">
                   * Prototype translation — requires native-speaker validation.
                 </p>
               )}
             </div>
 
-            <div className="text-right text-[11px] text-earth-400">
+            <div className="text-right text-[10px] font-semibold text-earth-400">
               {targetText ? targetText.length : 0} characters
             </div>
           </div>
         </div>
 
         {/* Action Controls Bar */}
-        <div className="mt-4 pt-4 border-t border-earth-100 flex flex-wrap justify-between items-center gap-3">
+        <div className="mt-6 pt-6 border-t border-earth-100 flex flex-wrap justify-between items-center gap-4">
           <button
             onClick={() => handleTranslate()}
             disabled={!sourceText.trim() || isTranslating}
-            className="button-primary flex items-center gap-2 py-3 px-6 text-sm min-h-[44px] disabled:opacity-50"
+            className="button-primary flex items-center gap-2 disabled:opacity-50"
           >
-            <Sparkles size={17} />
+            <Sparkles size={16} />
             <span>{isTranslating ? 'Translating...' : 'Translate to Santhali'}</span>
           </button>
 
@@ -221,47 +221,47 @@ export const Translate = () => {
             <button
               onClick={handleListen}
               disabled={!targetText || isTranslating}
-              className={`p-3 rounded-xl border transition-all min-h-[44px] min-w-[44px] flex items-center justify-center ${
+              className={`p-2.5 rounded-lg border transition-all flex items-center justify-center ${
                 isPlayingAudio
-                  ? 'bg-primary-500 text-white border-primary-600 animate-pulse'
-                  : 'bg-earth-50 border-earth-200 text-earth-700 hover:bg-earth-100 disabled:opacity-40'
+                  ? 'bg-primary-100 text-primary-700 border-primary-200 animate-pulse'
+                  : 'bg-white border-earth-200 text-earth-600 hover:bg-earth-50 disabled:opacity-40'
               }`}
               title="Listen to Santhali Audio"
             >
-              <Volume2 size={19} />
+              <Volume2 size={16} />
             </button>
 
             <button
               onClick={handleCopy}
               disabled={!targetText || isTranslating}
-              className="p-3 bg-earth-50 border border-earth-200 rounded-xl hover:bg-earth-100 disabled:opacity-40 text-earth-700 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="p-2.5 bg-white border border-earth-200 rounded-lg hover:bg-earth-50 disabled:opacity-40 text-earth-600 transition-colors flex items-center justify-center"
               title="Copy to Clipboard"
             >
-              {copied ? <Check size={19} className="text-forest-600" /> : <Copy size={19} />}
+              {copied ? <Check size={16} className="text-primary-600" /> : <Copy size={16} />}
             </button>
 
             <button
               onClick={handleSave}
               disabled={!targetText || isTranslating}
-              className={`p-3 rounded-xl border transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center ${
+              className={`p-2.5 rounded-lg border transition-colors flex items-center justify-center ${
                 saved
-                  ? 'bg-forest-50 border-forest-300 text-forest-700'
-                  : 'bg-earth-50 border-earth-200 text-earth-700 hover:bg-earth-100 disabled:opacity-40'
+                  ? 'bg-forest-50 border-forest-200 text-forest-700'
+                  : 'bg-white border-earth-200 text-earth-600 hover:bg-earth-50 disabled:opacity-40'
               }`}
               title="Save to Vocabulary Bank"
             >
-              {saved ? <BookmarkCheck size={19} className="text-forest-600" /> : <Bookmark size={19} />}
+              {saved ? <BookmarkCheck size={16} className="text-forest-600" /> : <Bookmark size={16} />}
             </button>
           </div>
         </div>
       </div>
 
       {/* Classroom Examples Chips */}
-      <div className="glass-card rounded-3xl p-6 border border-earth-200 bg-white/80">
-        <div className="flex items-center gap-2 mb-4">
-          <Languages size={18} className="text-primary-600" />
-          <h3 className="text-base font-bold text-earth-900">
-            Frequently Used Classroom Instructions
+      <div className="glass-card p-6 border border-earth-200">
+        <div className="flex items-center gap-2 mb-5 border-b border-earth-100 pb-3">
+          <Languages size={16} className="text-primary-600" />
+          <h3 className="text-sm font-bold text-earth-900 uppercase tracking-wide">
+            Frequent Classroom Instructions
           </h3>
         </div>
 
@@ -270,12 +270,12 @@ export const Translate = () => {
             <button
               key={i}
               onClick={() => handleSelectExample(ex)}
-              className="text-left bg-earth-50 hover:bg-primary-50 border border-earth-200 hover:border-primary-300 p-3.5 rounded-2xl transition-all group cursor-pointer"
+              className="text-left bg-earth-50/50 hover:bg-white border border-earth-100 hover:border-primary-300 p-3.5 rounded-xl transition-all shadow-sm hover:shadow group cursor-pointer"
             >
-              <p className="text-xs font-bold text-earth-800 group-hover:text-primary-700">
+              <p className="text-xs font-semibold text-earth-800 group-hover:text-primary-700">
                 "{ex.hi}"
               </p>
-              <p className="text-[11px] text-forest-700 mt-1 font-medium truncate">
+              <p className="text-[10px] text-earth-500 mt-1.5 font-medium truncate">
                 {ex.sat}
               </p>
             </button>
